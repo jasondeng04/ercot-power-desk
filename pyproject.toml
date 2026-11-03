@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ercot-desk"
+version = "0.1.0"
+description = "ERCOT day-ahead price explorer, battery arbitrage backtest, quantile price forecast and live updates."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "numpy",
+    "pandas>=2.2",
+    "pyarrow",
+    "openpyxl",
+    "matplotlib",
+    "seaborn",
+    "plotly",
+    "scipy",
+    "cvxpy",
+    "lightgbm>=4.0",
+    "scikit-learn",
+    "holidays",
+    "requests",
+    "duckdb",
+    "streamlit",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff", "ipykernel", "ipywidgets", "nbclient", "nbformat"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["notebooks", "*.ipynb"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]

@@ -1,0 +1,18 @@
+# Exact runtime versions this project was set up and verified with (Python 3.14.7, macOS arm64, 2026-11-03).
+# Local setup:  pip install -r requirements.txt && pip install -e ".[dev]"
+# Streamlit Community Cloud installs this file; the app adds src/ to the import path itself.
+cvxpy==1.9.3
+duckdb==1.5.6
+holidays==0.108
+lightgbm==4.7.0
+matplotlib==3.11.2
+numpy==2.5.4
+openpyxl==3.1.5
+pandas==3.0.6
+plotly==7.1.0
+pyarrow==26.0.0
+requests==2.34.2
+scikit-learn==1.9.1
+scipy==1.18.1
+seaborn==0.13.2
+streamlit==1.66.0

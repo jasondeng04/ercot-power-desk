@@ -1,0 +1,76 @@
+"""V1 · Phase 1: ERCOT yearly xlsx files -> one tidy, validated price table.
+
+Workflow: notebooks/v1_1_load_all_years.ipynb (your recovered Oct 22 code is the
+starting point), then paste the working code here and run run_tests("test_load_data.py").
+Inside a function, use its arguments, never notebook variables.
+"""
+
+import pandas as pd
+
+from ercot_desk import config
+
+
+def read_year(path) -> pd.DataFrame:
+    """Read one yearly ERCOT xlsx (one sheet per month) into one DataFrame.
+
+    1. pd.read_excel(path, sheet_name=None) returns {sheet name: DataFrame}.
+    2. Skip empty sheets. The current year's file has empty Nov/Dec sheets, and
+       concatenating them silently turns the price column into text.
+    3. Concatenate with ignore_index=True.
+    4. Make "Settlement Point Price" float (pd.to_numeric).
+    Columns stay as in the file (config.RAW_COLUMNS).
+    """
+    raise NotImplementedError("V1 Phase 1: notebook v1_1 step 1")
+
+
+def add_timestamps(df: pd.DataFrame) -> pd.DataFrame:
+    """Return a copy with four new columns:
+
+        Hour             hour-beginning 0-23  (Hour Ending "01:00" -> 0, "24:00" -> 23)
+        Date             datetime from "Delivery Date" (format "%m/%d/%Y")
+        Timestamp_local  Date + Hour, localized to config.TIMEZONE
+        Timestamp_UTC    Timestamp_local converted to UTC
+
+    Daylight saving: on the fall-back day, Hour Ending 02:00 appears twice. The first one
+    (Repeated Hour Flag == "N") is still daylight time, so use
+    tz_localize(config.TIMEZONE, ambiguous=<flag == "N" as a numpy bool array>).
+    On the spring-forward day ERCOT skips Hour Ending 03:00, so no nonexistent times appear.
+    """
+    raise NotImplementedError("V1 Phase 1: notebook v1_1 step 2")
+
+
+def tidy(df: pd.DataFrame) -> pd.DataFrame:
+    """Store schema: exactly config.STORE_COLUMNS, sorted by point then ts_utc, fresh 0..n-1 index.
+
+        point     <- Settlement Point          ts_local <- Timestamp_local
+        date      <- Date                      ts_utc   <- Timestamp_UTC
+        hour      <- Hour                      price    <- Settlement Point Price
+        repeated  <- Repeated Hour Flag == "Y"  (bool)
+    """
+    raise NotImplementedError("V1 Phase 1: notebook v1_1 step 3")
+
+
+def validate(df: pd.DataFrame) -> dict:
+    """Check a tidy table. Raise AssertionError with a clear message at the first problem:
+
+      - columns are exactly config.STORE_COLUMNS
+      - no missing prices
+      - no duplicate (point, ts_utc) pairs
+      - every (point, date) has 23, 24 or 25 rows
+      - every point has the same number of rows
+
+    Return {"rows": int, "points": int, "first": first date, "last": last date, "days": number of dates}.
+    """
+    raise NotImplementedError("V1 Phase 1: notebook v1_1 step 4")
+
+
+def build_store(years=config.YEARS, raw_dir=config.RAW_DIR) -> pd.DataFrame:
+    """read_year -> add_timestamps -> tidy for every year whose <raw_dir>/<year>.xlsx exists,
+    concatenate, sort by point then ts_utc with a fresh index, validate, and return it.
+    Saving is the caller's job (so tests can run without touching data/)."""
+    raise NotImplementedError("V1 Phase 1: notebook v1_1 step 6")
+
+
+def load_store(path=config.STORE_FILE) -> pd.DataFrame:
+    """Provided: read the saved store."""
+    return pd.read_parquet(path)

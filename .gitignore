@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# Raw downloads stay local. The tidy store and forecasts are small, and the app needs them.
+data/raw/
+data/clean/*
+!data/clean/dam_prices.parquet
+!data/clean/forecasts.parquet
+models/*
+!models/.gitkeep

@@ -1,0 +1,31 @@
+name: update prices
+
+on:
+  workflow_dispatch:  # run it by hand from the Actions tab
+  # V4 Phase 10: once a manual run works, uncomment the two lines below to run every day.
+  # 20:30 UTC = 3:30 pm CDT / 2:30 pm CST, after ERCOT posts the day-ahead results.
+  # schedule:
+  #   - cron: "30 20 * * *"
+
+permissions:
+  contents: write  # lets the job commit the updated parquet file
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install
+        run: pip install -e .
+      - name: Fetch new day-ahead prices
+        run: python -m ercot_desk.update
+      - name: Commit if anything changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/clean/dam_prices.parquet
+          git diff --cached --quiet || git commit -m "Update DAM prices"
+          git push
