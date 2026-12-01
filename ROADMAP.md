@@ -1,6 +1,6 @@
 # Roadmap: ERCOT Power Desk
 
-> **▶ Next step:** Phase 0: open `01_data_cleaning_recovered.ipynb` and check it's your Oct 22 code (the first commit is done). Then Phase 1: download 2021–2024 and work through `notebooks/v1_1_load_all_years.ipynb`.
+> **▶ Next step:** Phase 2: work through `notebooks/v1_2_price_patterns.ipynb` (functions go in `src/ercot_desk/analysis.py`).
 > *(Update this line at the end of every session.)*
 
 ---
@@ -54,8 +54,8 @@ git add -A && git commit -m "Phase N: <what you did>"
 
 | Phase | Work | Hours | Target (week of) | Done |
 |---|---|---|---|---|
-| 0 | First commit; check the recovered notebook | 0.5 | Nov 2 | [ ] |
-| 1 | `v1_1_load_all_years` → `load_data.py` (download 2021–2024) | 3 | Nov 2 | [ ] |
+| 0 | First commit; check the recovered notebook | 0.5 | Nov 2 | [x] |
+| 1 | `v1_1_load_all_years` → `load_data.py` (download 2021–2024) | 3 | Nov 2 | [x] |
 | 2 | `v1_2_price_patterns` → `analysis.py` | 3 | Nov 9 | [ ] |
 | 3 | App: Heat map / Hub spreads / Yearly stats tabs; deploy | 3 | Nov 16 | [ ] |
 | ⭐ | **V1 live**: link in README and on your resume | | **~Nov 20** | [ ] |
@@ -300,3 +300,4 @@ Claude reads `AGENTS.md` in this folder, so it already knows the rules and the P
 | 2026-10-22 | V1 | (you) 2025 loaded and cleaned, DST handled, parquet saved | hourly charts |
 | 2026-10-23 | V1 | (you) hourly profile, mean vs median, top spikes, 5-hub chart, West–Houston spread, duckdb | functions + pipeline |
 | 2026-11-03 | setup | cleaning notebook recovered; scaffold: package, 8 notebooks, 50 tests, app, workflows; verified end to end on the real 2025–2026 files; first commit | Phase 0 check, Phase 1 |
+| by 2026-11-10 | 1 | (you) `load_data.py` done, 12/12 tests; store 2021-01-01 to 2026-10-17, 761,745 rows, full hours every year | Phase 2: v1_2 |

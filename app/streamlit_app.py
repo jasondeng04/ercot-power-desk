@@ -32,10 +32,12 @@ def get_store() -> pd.DataFrame:
 
 def tab_daily_shape(store, point, start, end):
     """Provided example: average and median price by hour for the chosen point and dates."""
-    profile = pd.DataFrame({
-        "mean": analysis.hourly_profile(store, point, start, end),
-        "median": analysis.hourly_profile(store, point, start, end, stat="median"),
-    })
+    profile = pd.DataFrame(
+        {
+            "mean": analysis.hourly_profile(store, point, start, end),
+            "median": analysis.hourly_profile(store, point, start, end, stat="median"),
+        }
+    )
     fig = px.line(profile, markers=True, labels={"value": "$/MWh", "hour": "Hour beginning (Central)", "variable": ""})
     st.plotly_chart(fig)
     st.caption("When the mean sits above the median, a few very expensive hours are pulling the average up.")
@@ -45,18 +47,30 @@ def tab_heat_map(store, point, year):
     """TODO(V1 Phase 3): analysis.month_hour_table(store, point, year) drawn with
     px.imshow(table, color_continuous_scale="RdYlBu_r", aspect="auto",
               labels=dict(x="hour", y="month", color="$/MWh"))."""
-    raise NotImplementedError
+
+    table = analysis.month_hour_table(store, point, year)
+    fig = px.imshow(
+        table, color_continuous_scale="RdYlBu_r", aspect="auto", labels=dict(x="hour", y="month", color="$/MWh")
+    )
+    st.plotly_chart(fig)
 
 
 def tab_spreads(store, point_a, point_b):
     """TODO(V1 Phase 3): px.bar of analysis.spread_by_hour(store, point_a, point_b), a zero line, and one
     sentence (st.write) naming the hours when point_a is most expensive relative to point_b."""
-    raise NotImplementedError
+    spread = analysis.spread_by_hour(store, point_a, point_b)
+    fig = px.bar(spread, labels={"value": "$/MWh", "hour": "Hour beginning (Central)"})
+    fig.add_hline(y=0)
+    st.plotly_chart(fig)
+    st.write(f"{point_a} is most expensive relative to {point_b} at hour {spread.idxmax()}.")
 
 
 def tab_yearly(store, point):
     """TODO(V1 Phase 3): st.dataframe(analysis.yearly_stats(store, point)) and px.bar of negative_hours by year."""
-    raise NotImplementedError
+    stats = analysis.yearly_stats(store, point)
+    st.dataframe(stats)
+    fig = px.bar(stats["negative_hours"], labels={"value": "Negative hours", "year": "Year"})
+    st.plotly_chart(fig)
 
 
 def tab_battery(store, point):
@@ -88,8 +102,10 @@ def show(tab_fn, *args, phase: str) -> None:
 
 def main() -> None:
     st.title("ERCOT Power Desk")
-    st.caption("Day-ahead market prices at ERCOT hubs and load zones (ERCOT report NP4-180-ER). "
-               "Hours are hour-beginning, Central Prevailing Time.")
+    st.caption(
+        "Day-ahead market prices at ERCOT hubs and load zones (ERCOT report NP4-180-ER). "
+        "Hours are hour-beginning, Central Prevailing Time."
+    )
     if not config.STORE_FILE.exists():
         st.warning("No data yet: finish notebook v1_1 (it saves data/clean/dam_prices.parquet).")
         return
@@ -98,8 +114,9 @@ def main() -> None:
 
     with st.sidebar:
         point = st.selectbox("Settlement point", config.ALL_POINTS, index=config.ALL_POINTS.index(config.MAIN_POINT))
-        dates = st.date_input("Dates", value=(max(first, last.replace(month=1, day=1)), last),
-                              min_value=first, max_value=last)
+        dates = st.date_input(
+            "Dates", value=(max(first, last.replace(month=1, day=1)), last), min_value=first, max_value=last
+        )
         years = sorted(store["date"].dt.year.unique())
         year = st.selectbox("Year (heat map)", years, index=len(years) - 1)
         compare = st.selectbox("Compare with (spreads)", config.HUBS, index=config.HUBS.index("HB_HOUSTON"))
