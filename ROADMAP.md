@@ -1,6 +1,6 @@
 # Roadmap: ERCOT Power Desk
 
-> **▶ Next step:** Phase 2: work through `notebooks/v1_2_price_patterns.ipynb` (functions go in `src/ercot_desk/analysis.py`).
+> **▶ Next step:** Phase 4: work through `notebooks/v2_1_battery_lp.ipynb` (`battery.optimize_day`).
 > *(Update this line at the end of every session.)*
 
 ---
@@ -56,8 +56,8 @@ git add -A && git commit -m "Phase N: <what you did>"
 |---|---|---|---|---|
 | 0 | First commit; check the recovered notebook | 0.5 | Nov 2 | [x] |
 | 1 | `v1_1_load_all_years` → `load_data.py` (download 2021–2024) | 3 | Nov 2 | [x] |
-| 2 | `v1_2_price_patterns` → `analysis.py` | 3 | Nov 9 | [ ] |
-| 3 | App: Heat map / Hub spreads / Yearly stats tabs; deploy | 3 | Nov 16 | [ ] |
+| 2 | `v1_2_price_patterns` → `analysis.py` | 3 | Nov 9 | [x] |
+| 3 | App: Heat map / Hub spreads / Yearly stats tabs; deploy | 3 | Nov 16 | [x] |
 | ⭐ | **V1 live**: link in README and on your resume | | **~Nov 20** | [ ] |
 | — | *Akuna OA due Nov 28: skip or go light* | | Nov 23 | |
 | 4 | `v2_1_battery_lp` → `battery.optimize_day` | 4 | Nov 30 | [ ] |
@@ -301,3 +301,4 @@ Claude reads `AGENTS.md` in this folder, so it already knows the rules and the P
 | 2026-10-23 | V1 | (you) hourly profile, mean vs median, top spikes, 5-hub chart, West–Houston spread, duckdb | functions + pipeline |
 | 2026-11-03 | setup | cleaning notebook recovered; scaffold: package, 8 notebooks, 50 tests, app, workflows; verified end to end on the real 2025–2026 files; first commit | Phase 0 check, Phase 1 |
 | by 2026-11-10 | 1 | (you) `load_data.py` done, 12/12 tests; store 2021-01-01 to 2026-10-17, 761,745 rows, full hours every year | Phase 2: v1_2 |
+| 2026-12-01 | 2–3 | (you) `analysis.py` done (6 functions), v1_2 figures + notes; Heat map, Hub spreads, Yearly stats tabs; pushed to GitHub, deployed at https://ercot-power-desk.streamlit.app/ | Phase 4: v2_1 |

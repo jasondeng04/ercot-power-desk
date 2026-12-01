@@ -2,6 +2,8 @@
 
 Texas (ERCOT) day-ahead electricity prices: how they behave, what a battery could earn from them, how well tomorrow's prices can be forecast, and a dashboard that updates itself every day.
 
+**Live app:** https://ercot-power-desk.streamlit.app/
+
 > **Status:** in progress. See [ROADMAP.md](ROADMAP.md). Numbers below are filled in only from `reports/results.csv`.
 
 ## What's inside
