@@ -8,6 +8,7 @@ Prices are $/MWh for 1-hour periods, so revenue = sum(price * net).
 
 from dataclasses import dataclass
 
+import cvxpy as cp
 import numpy as np
 import pandas as pd
 
@@ -48,7 +49,34 @@ def optimize_day(prices, spec: BatterySpec = DEFAULT_SPEC) -> pd.DataFrame:
     Return a DataFrame with columns price, charge, discharge, soc, net, revenue (= price * net),
     one row per hour in the same order as `prices`. Works for any T (23, 24 or 25).
     """
-    raise NotImplementedError("V2 Phase 4: notebook v2_1 step 3")
+    prices = np.asarray(prices)
+    T = len(prices)
+    c = cp.Variable(T, nonneg=True)  # charge
+    d = cp.Variable(T, nonneg=True)  # discharge
+    s = cp.Variable(T + 1, nonneg=True)  # state of charge
+    balance = s[1:] == s[:-1] + spec.eta * c - d / spec.eta
+    soc_bounds = [s[1:] <= spec.energy_mwh]
+    power_bounds = [c <= spec.power_mw, d <= spec.power_mw]
+    start = [s[0] == spec.soc0]
+    end = [s[-1] == spec.soc0]
+    constraints = [balance] + soc_bounds + power_bounds + start + end
+    if spec.max_cycles is not None:
+        cycle_limit = [cp.sum(d) / spec.eta <= spec.max_cycles * spec.energy_mwh]
+        constraints += cycle_limit
+    objective = cp.Maximize(prices @ (d - c))
+    problem = cp.Problem(objective, constraints)
+    problem.solve(solver=cp.HIGHS)
+    schedule = pd.DataFrame(
+        {
+            "price": prices,
+            "charge": c.value,
+            "discharge": d.value,
+            "soc": s.value[1:],
+            "net": d.value - c.value,
+            "revenue": prices * (d.value - c.value),
+        }
+    )
+    return schedule
 
 
 def fixed_schedule(n_hours: int, charge_hours, discharge_hours, spec: BatterySpec = DEFAULT_SPEC) -> pd.DataFrame:
@@ -66,8 +94,9 @@ def fixed_schedule(n_hours: int, charge_hours, discharge_hours, spec: BatterySpe
     raise NotImplementedError("V2 Phase 5: notebook v2_2 step 3")
 
 
-def assert_feasible(schedule: pd.DataFrame, spec: BatterySpec = DEFAULT_SPEC, tol: float = 1e-5,
-                    end_at_start: bool = True) -> None:
+def assert_feasible(
+    schedule: pd.DataFrame, spec: BatterySpec = DEFAULT_SPEC, tol: float = 1e-5, end_at_start: bool = True
+) -> None:
     """Provided: raise AssertionError if a schedule breaks a physical limit."""
     c = schedule["charge"].to_numpy()
     d = schedule["discharge"].to_numpy()

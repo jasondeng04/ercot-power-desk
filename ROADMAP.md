@@ -1,6 +1,6 @@
 # Roadmap: ERCOT Power Desk
 
-> **▶ Next step:** Phase 4: work through `notebooks/v2_1_battery_lp.ipynb` (`battery.optimize_day`).
+> **▶ Next step:** Phase 5: work through `notebooks/v2_2_backtest.ipynb` (`backtest.py`, `battery.fixed_schedule`).
 > *(Update this line at the end of every session.)*
 
 ---
@@ -60,7 +60,7 @@ git add -A && git commit -m "Phase N: <what you did>"
 | 3 | App: Heat map / Hub spreads / Yearly stats tabs; deploy | 3 | Nov 16 | [x] |
 | ⭐ | **V1 live**: link in README and on your resume | | **~Nov 20** | [ ] |
 | — | *Akuna OA due Nov 28: skip or go light* | | Nov 23 | |
-| 4 | `v2_1_battery_lp` → `battery.optimize_day` | 4 | Nov 30 | [ ] |
+| 4 | `v2_1_battery_lp` → `battery.optimize_day` | 4 | Nov 30 | [x] |
 | 5 | `v2_2_backtest` → `backtest.py`, `fixed_schedule`; app Battery tab | 4 | Dec 7 | [ ] |
 | ⭐ | **V2 done**: battery result in README | | **~Dec 14** | [ ] |
 | 6 | `v3_1_forecast_setup` → `forecast.py` (features, pinball, baselines) | 3.5 | Dec 14 – Dec 21 | [ ] |
@@ -302,3 +302,4 @@ Claude reads `AGENTS.md` in this folder, so it already knows the rules and the P
 | 2026-11-03 | setup | cleaning notebook recovered; scaffold: package, 8 notebooks, 50 tests, app, workflows; verified end to end on the real 2025–2026 files; first commit | Phase 0 check, Phase 1 |
 | by 2026-11-10 | 1 | (you) `load_data.py` done, 12/12 tests; store 2021-01-01 to 2026-10-17, 761,745 rows, full hours every year | Phase 2: v1_2 |
 | 2026-12-01 | 2–3 | (you) `analysis.py` done (6 functions), v1_2 figures + notes; Heat map, Hub spreads, Yearly stats tabs; pushed to GitHub, deployed at https://ercot-power-desk.streamlit.app/ | Phase 4: v2_1 |
+| 2026-12-02 | 4 | (you) `optimize_day` done (8/8 battery tests); 2025 perfect foresight $37,137 per MW ($37.1/kW-yr), best month May, worst Sep; spread proxy corr 0.99; sensitivity 1h/2h/4h $19.9k/$37.1k/$60.5k, 2 cycles $44.1k; 0 simultaneous charge/discharge hours | Phase 5: v2_2 |
